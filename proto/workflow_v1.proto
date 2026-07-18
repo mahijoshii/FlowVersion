@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package flowversion.v1;
+
+message Workflow {
+  string workflow_id = 1;
+  string name = 2;
+  repeated Action actions = 3;
+}
+
+message Action {
+  string id = 1;
+  oneof kind {
+    ReadFile read_file = 2;
+    SummarizeText summarize_text = 3;
+    WriteFile write_file = 4;
+    Delay delay = 5;
+  }
+}
+
+message ReadFile { string path = 1; }
+message SummarizeText {}
+message WriteFile { string path = 1; }
+message Delay { int32 milliseconds = 1; }

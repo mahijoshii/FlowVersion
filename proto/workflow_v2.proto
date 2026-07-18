@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package flowversion.v2;
+
+message Workflow {
+  string workflow_id = 1;
+  string name = 2;
+  repeated Action actions = 3;
+  string description = 4;
+  Metadata metadata = 5;
+}
+
+message Metadata {
+  string owner = 1;
+  string created_by = 2;
+  map<string, string> labels = 3;
+}
+
+message Action {
+  string id = 1;
+  oneof kind {
+    ReadFile read_file = 2;
+    SummarizeText summarize_text = 3;
+    WriteFile write_file = 4;
+    Delay delay = 5;
+  }
+  int32 retry_count = 6;
+  string display_name = 7;
+}
+
+message ReadFile { string path = 1; }
+message SummarizeText { int32 sentence_count = 1; }
+message WriteFile {
+  string path = 1;
+  WriteMode mode = 2;
+}
+message Delay { int32 milliseconds = 1; }
+
+enum WriteMode {
+  WRITE_MODE_OVERWRITE = 0;
+  WRITE_MODE_APPEND = 1;
+}

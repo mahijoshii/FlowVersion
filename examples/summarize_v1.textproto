@@ -1,0 +1,17 @@
+schema_version: 1
+v1 {
+  workflow_id: "summarize-notes-v1"
+  name: "Summarize Notes"
+  actions {
+    id: "read-notes"
+    read_file { path: "examples/notes.txt" }
+  }
+  actions {
+    id: "summarize"
+    summarize_text {}
+  }
+  actions {
+    id: "write-summary"
+    write_file { path: "output/summary.txt" }
+  }
+}

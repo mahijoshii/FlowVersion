@@ -1,0 +1,1 @@
+FlowVersion turns a small workflow file into repeatable local automation. The engine reads text from disk and keeps a canonical internal model. Versioned protocol buffers protect older workflows as the project evolves. The summarizer is deterministic and does not call external services. This makes tests stable and keeps the command line tool simple.

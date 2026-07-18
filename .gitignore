@@ -1,0 +1,16 @@
+build/
+out/
+.vs/
+.vscode/
+CMakeUserPresets.json
+Testing/
+_deps/
+*.user
+*.suo
+*.obj
+*.exe
+*.pdb
+*.ilk
+*.log
+output/
+migrated_v2.textproto

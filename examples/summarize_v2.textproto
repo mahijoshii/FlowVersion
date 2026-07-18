@@ -1,0 +1,30 @@
+schema_version: 2
+v2 {
+  workflow_id: "summarize-notes-v2"
+  name: "Summarize Notes V2"
+  description: "Reads notes, creates a deterministic two-sentence summary, and writes it to disk."
+  metadata {
+    owner: "local"
+    created_by: "FlowVersion"
+    labels { key: "example" value: "true" }
+  }
+  actions {
+    id: "read-notes"
+    display_name: "ReadFile"
+    retry_count: 1
+    read_file { path: "examples/notes.txt" }
+  }
+  actions {
+    id: "summarize"
+    display_name: "SummarizeText"
+    summarize_text { sentence_count: 2 }
+  }
+  actions {
+    id: "write-summary"
+    display_name: "WriteFile"
+    write_file {
+      path: "output/summary_v2.txt"
+      mode: WRITE_MODE_OVERWRITE
+    }
+  }
+}

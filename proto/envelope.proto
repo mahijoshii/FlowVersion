@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package flowversion;
+
+import "proto/workflow_v1.proto";
+import "proto/workflow_v2.proto";
+
+message WorkflowEnvelope {
+  int32 schema_version = 1;
+  oneof payload {
+    flowversion.v1.Workflow v1 = 2;
+    flowversion.v2.Workflow v2 = 3;
+  }
+}
